@@ -45,6 +45,13 @@ export default function Home() {
     setBirth("");
     setSpecies("");
   }
+    function deleteGecko(indexToDelete: number) {
+    const updatedGeckos = geckos.filter(
+      (_, index) => index !== indexToDelete
+    );
+
+    setGeckos(updatedGeckos);
+  }
   function calculateAge(birthDate: string) {
     const today = new Date();
 
@@ -108,7 +115,7 @@ export default function Home() {
           />
           <button
             onClick={addGecko}
-            className="bg-green-500 px-6 py-3 rounded x1 hover: bg-blue-400 transition self-start"
+            className="bg-green-500 px-6 py-3 rounded-x1 hover:bg-blue-400 transition self-start"
           >
             저장
 
@@ -131,10 +138,16 @@ export default function Home() {
             <p className="mt-2 text-zinc-300">
               생일: {gecko.birth}
             </p>
-
             <p className="mt-2 text-green-400 font-semibold">
               {calculateAge(gecko.birth)}
             </p>
+            <button
+              onClick={() => deleteGecko(index)}
+              className="mt-4 bg-red-500 px-4 py-2 rounded-xl hover:bg-red-400 transition"
+            >
+              삭제
+            </button>
+
           </div>
         ))}
       </div>
