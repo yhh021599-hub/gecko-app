@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import {  useEffect,useState } from "react";
 
 export default function Home() {
   const [showInput, setShowInput] = useState(false);
@@ -14,8 +14,22 @@ export default function Home() {
   const [geckos, setGeckos] = useState<
     { name: string; birth: string; species: string; 
     }[]
-  >([]);
+ >(() => {
+  if (typeof window !== "undefined") {
+    const saved = localStorage.getItem("geckos");
 
+    return saved ? JSON.parse(saved) : [];
+  }
+
+  return [];
+});
+  useEffect(() => {
+    localStorage.setItem(
+      "geckos",
+      JSON.stringify(geckos)
+    );
+  }, [geckos]);
+  
    function addGecko() {
     if (name === "" || birth === "" || species === "") return;
 
